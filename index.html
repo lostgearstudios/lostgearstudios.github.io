@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LostGear Studios</title>
+<meta name="description" content="LostGear Studios makes small, clever games and tools: Ferrite Frontier, a factory puzzle game, and Satisfactory Planner.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B16">
+<link rel="icon" href="./logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<main>
+  <header class="studio">
+    <img class="mark" src="./gear.svg" alt="" width="160" height="160">
+    <div>
+      <h1>LostGear <span>Studios</span></h1>
+      <p class="lead">Small, clever games and tools. Every machine is missing one gear; finding it is the fun part.</p>
+    </div>
+  </header>
+
+  <h2 class="section">Games and tools</h2>
+  <ul class="cards">
+    <li>
+      <article class="card ff" aria-labelledby="ff-title">
+        <div class="card-head">
+          <img src="https://reinder83.github.io/ferrite-frontier/favicon.svg" alt="" width="48" height="48">
+          <div>
+            <h3 id="ff-title">Ferrite Frontier</h3>
+            <p class="kind">Factory puzzle game</p>
+          </div>
+        </div>
+        <p>A compact factory-automation puzzle game: build miners, belts and machines on cramped plots and hit each contract's delivery rate.</p>
+        <div class="actions">
+          <a class="btn btn-play" href="https://reinder83.github.io/ferrite-frontier/">Play in browser</a>
+          <a class="btn btn-apk" href="https://reinder83.github.io/downloads/ferrite-frontier.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6.5 11 12 16.5 17.5 11M5 20h14"/></svg>
+            Download for Android
+          </a>
+        </div>
+        <p class="meta" id="apk-meta" hidden></p>
+      </article>
+    </li>
+    <li>
+      <article class="card sp" aria-labelledby="sp-title">
+        <div class="card-head">
+          <img src="https://reinder83.github.io/satisfactory-planner/favicon.svg" alt="" width="48" height="48">
+          <div>
+            <h3 id="sp-title">Satisfactory Planner</h3>
+            <p class="kind">Production planner</p>
+          </div>
+        </div>
+        <p>A production planner and progress notebook for Satisfactory: it calculates every phase up to the Space Elevator, then turns the plan into a build order you tick off as you go.</p>
+        <div class="actions">
+          <a class="btn" href="https://reinder83.github.io/satisfactory-planner/">Open the planner</a>
+        </div>
+      </article>
+    </li>
+  </ul>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title" class="section">About</h2>
+    <p>LostGear Studios is a one-person studio. Everything here runs in your browser or on your phone, with no accounts, no ads and no tracking. More puzzle games are on the way.</p>
+  </section>
+
+  <footer>
+    <a href="./privacy/">Privacy policy</a>
+    <span aria-hidden="true">·</span>
+    <a href="mailto:hello@lostgearstudios.com">hello@lostgearstudios.com</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/lostgearstudios">GitHub</a>
+  </footer>
+</main>
+<script>
+  // Version and size of the Android download, from the game's site; the line stays hidden if it cannot be read.
+  fetch("https://reinder83.github.io/downloads/ferrite-frontier.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) {
+      if (!d || !d.version) return;
+      var t = "v" + d.version;
+      if (d.bytes) t += " · " + (d.bytes / 1048576).toFixed(1) + " MB";
+      var el = document.getElementById("apk-meta");
+      var s = document.createElement("strong");
+      s.textContent = t;
+      el.appendChild(s);
+      el.appendChild(document.createTextNode(" · allow installs from your browser, then open the file."));
+      el.hidden = false;
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>
