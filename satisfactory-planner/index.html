@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b0d0e" />
+    <meta name="description" content="Your Satisfactory factory, storage and phase checklist." />
+    <title>Project Assembly · Satisfactory Planner</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="./fonts/saira-condensed-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./fonts/ibm-plex-mono-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="modulepreload" href="./app.js" />
+    <link rel="modulepreload" href="./browser-api.js" />
+    <link rel="modulepreload" href="./browser-store.js" />
+    <link rel="modulepreload" href="./handbook-migration.js" />
+    <link rel="modulepreload" href="./state.js" />
+    <link rel="modulepreload" href="./state/validate.js" />
+    <link rel="modulepreload" href="./preferences.js" />
+    <link rel="modulepreload" href="./preferences/storage.js" />
+    <link rel="modulepreload" href="./preferences/world.js" />
+    <link rel="modulepreload" href="./preferences/fuels.js" />
+    <link rel="modulepreload" href="./preferences/help.js" />
+    <link rel="modulepreload" href="./preferences/objective.js" />
+    <link rel="modulepreload" href="./preferences/glossary.js" />
+    <link rel="modulepreload" href="./preferences/guided.js" />
+    <link rel="modulepreload" href="./preferences/extraction.js" />
+    <link rel="modulepreload" href="./preferences/presets.js" />
+    <link rel="modulepreload" href="./preferences/mining.js" />
+    <link rel="modulepreload" href="./preferences/build-costs.js" />
+    <link rel="modulepreload" href="./somersloops.js" />
+    <link rel="modulepreload" href="./wording.js" />
+    <link rel="modulepreload" href="./numbers.js" />
+    <link rel="modulepreload" href="./state/alternates.js" />
+    <link rel="modulepreload" href="./state/items.js" />
+    <link rel="modulepreload" href="./state/trains.js" />
+    <link rel="modulepreload" href="./state/mutate.js" />
+    <link rel="modulepreload" href="./state/carry.js" />
+    <link rel="modulepreload" href="./progression.js" />
+    <link rel="modulepreload" href="./shards.js" />
+    <link rel="modulepreload" href="./mining.js" />
+    <link rel="modulepreload" href="./power-steps.js" />
+    <link rel="modulepreload" href="./power.js" />
+    <link rel="modulepreload" href="./state/built-match.js" />
+    <link rel="modulepreload" href="./state/factory-groups.js" />
+    <link rel="modulepreload" href="./state/rename-offer.js" />
+    <link rel="modulepreload" href="./state/stale-pins.js" />
+    <link rel="modulepreload" href="./state/summary.js" />
+    <link rel="modulepreload" href="./state/restore.js" />
+    <link rel="modulepreload" href="./state/figures.js" />
+    <link rel="modulepreload" href="./transfer.js" />
+    <link rel="modulepreload" href="./reviewed-plans.js" />
+    <link rel="modulepreload" href="./ada.js" />
+    <link rel="modulepreload" href="./storage-room.js" />
+    <link rel="modulepreload" href="./step-table.js" />
+    <script src="./browser-mode.js"></script><script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to planner</a>
+    <div id="app"><div class="loading">Opening your factory notebook…</div></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
+    <dialog id="detail" aria-labelledby="detail-title"></dialog>
+    <dialog
+      id="confirm"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="confirm-title"
+      aria-describedby="confirm-body"
+    ></dialog>
+    <noscript>This planner needs JavaScript to save checklist progress.</noscript>
+  </body>
+</html>

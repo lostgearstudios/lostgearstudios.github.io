@@ -26,7 +26,7 @@
     <li>
       <article class="card ff" aria-labelledby="ff-title">
         <div class="card-head">
-          <img src="https://reinder83.github.io/ferrite-frontier/favicon.svg" alt="" width="48" height="48">
+          <img src="./ferrite-frontier/favicon.svg" alt="" width="48" height="48">
           <div>
             <h3 id="ff-title">Ferrite Frontier</h3>
             <p class="kind">Factory puzzle game</p>
@@ -34,8 +34,8 @@
         </div>
         <p>A compact factory-automation puzzle game: build miners, belts and machines on cramped plots and hit each contract's delivery rate.</p>
         <div class="actions">
-          <a class="btn btn-play" href="https://reinder83.github.io/ferrite-frontier/">Play in browser</a>
-          <a class="btn btn-apk" href="https://reinder83.github.io/downloads/ferrite-frontier.apk" download>
+          <a class="btn btn-play" href="./ferrite-frontier/">Play in browser</a>
+          <a class="btn btn-apk" href="./downloads/ferrite-frontier.apk" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6.5 11 12 16.5 17.5 11M5 20h14"/></svg>
             Download for Android
           </a>
@@ -46,7 +46,7 @@
     <li>
       <article class="card sp" aria-labelledby="sp-title">
         <div class="card-head">
-          <img src="https://reinder83.github.io/satisfactory-planner/favicon.svg" alt="" width="48" height="48">
+          <img src="./satisfactory-planner/favicon.svg" alt="" width="48" height="48">
           <div>
             <h3 id="sp-title">Satisfactory Planner</h3>
             <p class="kind">Production planner</p>
@@ -54,7 +54,7 @@
         </div>
         <p>A production planner and progress notebook for Satisfactory: it calculates every phase up to the Space Elevator, then turns the plan into a build order you tick off as you go.</p>
         <div class="actions">
-          <a class="btn" href="https://reinder83.github.io/satisfactory-planner/">Open the planner</a>
+          <a class="btn" href="./satisfactory-planner/">Open the planner</a>
         </div>
       </article>
     </li>
@@ -75,7 +75,7 @@
 </main>
 <script>
   // Version and size of the Android download, from the game's site; the line stays hidden if it cannot be read.
-  fetch("https://reinder83.github.io/downloads/ferrite-frontier.json", { cache: "no-cache" })
+  fetch("./downloads/ferrite-frontier.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (d) {
       if (!d || !d.version) return;

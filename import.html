@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Moving your saves · LostGear Studios</title>
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="./logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<main class="page">
+  <h1>Moving your saves…</h1>
+  <p id="status">Ferrite Frontier and Satisfactory Planner moved from reinder83.github.io to lostgearstudios.com. Your saves are coming along; this takes a moment.</p>
+  <p><a id="next" href="./">Continue</a></p>
+</main>
+<script>
+// The old pages on reinder83.github.io send their browser storage here in the address fragment
+// (never sent to a server): localStorage entries and the planner's IndexedDB workspace. They are
+// written only where this site has nothing yet, so a newer save here is never overwritten. Then
+// the page goes on to where the visitor was heading, with the data gone from the address.
+(function () {
+  var params = new URLSearchParams(location.search);
+  var to = params.get("to") || "/";
+  if (!/^\/(ferrite-frontier|satisfactory-planner)(\/[^\/]|\/?$)/.test(to.split(/[?#]/)[0])) to = "/";
+  document.getElementById("next").href = to;
+  var payload = location.hash.slice(1);
+  history.replaceState(null, "", location.pathname + location.search);
+  function done(note) {
+    if (note) {
+      document.getElementById("status").textContent = note;
+      return;
+    }
+    location.replace(to);
+  }
+  if (!payload) return done();
+
+  function fromBase64Url(text) {
+    var binary = atob(text.replace(/-/g, "+").replace(/_/g, "/"));
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+  function decode(text) {
+    var kind = text.slice(0, 2), bytes = fromBase64Url(text.slice(2));
+    if (kind === "j.") return Promise.resolve(new TextDecoder().decode(bytes));
+    if (kind === "z." && typeof DecompressionStream === "function")
+      return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+    return Promise.reject(new Error("unknown format"));
+  }
+  // Adds every entry of one database. A database this site has never had is created at the
+  // version it had there, with its stores; one that exists at that version only gets the keys
+  // it lacks; any other version is left alone, so the app's own upgrade logic stays in charge.
+  function importDatabase(db) {
+    return new Promise(function (resolve) {
+      var request;
+      try { request = indexedDB.open(db.name, db.version); } catch (e) { return resolve(); }
+      request.onupgradeneeded = function (event) {
+        if (event.oldVersion !== 0) { request.transaction.abort(); return; }
+        var database = request.result;
+        Object.keys(db.stores).forEach(function (name) {
+          var store = database.createObjectStore(name);
+          db.stores[name].forEach(function (entry) { store.put(entry[1], entry[0]); });
+        });
+      };
+      request.onerror = function (event) { event.preventDefault(); resolve(); };
+      request.onblocked = function () { resolve(); };
+      request.onsuccess = function () {
+        var database = request.result;
+        var names = Object.keys(db.stores).filter(function (n) { return database.objectStoreNames.contains(n); });
+        if (!names.length) { database.close(); return resolve(); }
+        var tx = database.transaction(names, "readwrite");
+        names.forEach(function (name) {
+          var store = tx.objectStore(name);
+          db.stores[name].forEach(function (entry) {
+            var add = store.add(entry[1], entry[0]);
+            add.onerror = function (event) { event.preventDefault(); event.stopPropagation(); };
+          });
+        });
+        tx.oncomplete = tx.onabort = tx.onerror = function () { database.close(); resolve(); };
+      };
+    });
+  }
+  decode(payload).then(function (json) {
+    var data = JSON.parse(json);
+    if (!data || data.v !== 1) throw new Error("unknown version");
+    Object.keys(data.ls || {}).forEach(function (key) {
+      try { if (localStorage.getItem(key) === null) localStorage.setItem(key, data.ls[key]); } catch (e) {}
+    });
+    var dbs = (data.idb || []).filter(function (db) { return db && typeof db.name === "string" && db.version > 0 && db.stores; });
+    return Promise.all(dbs.map(importDatabase));
+  }).then(function () { done(); }, function () {
+    done("Your saves could not be moved automatically. Nothing was lost: they are still stored under the old address. Email hello@lostgearstudios.com and we will help you move them, or continue and start fresh.");
+  });
+})();
+</script>
+</body>
+</html>
