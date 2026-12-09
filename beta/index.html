@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the Ferrite Frontier beta · LostGear Studios</title>
+<meta name="description" content="Sign up to test Ferrite Frontier, a factory puzzle game, on Google Play before it launches.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B16">
+<link rel="icon" href="../ferrite-frontier/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<main class="page">
+  <a class="back" href="../"><img src="../logo.svg" alt="" width="26" height="26">LostGear Studios</a>
+  <h1>Join the Ferrite Frontier beta</h1>
+  <p>Ferrite Frontier is a factory puzzle game: build miners, belts and machines on cramped plots and hit each contract's delivery rate. Before it can launch on Google Play, it needs a group of testers who play the test version for two weeks. Want to be one of them?</p>
+
+  <section class="card ff beta-card" aria-labelledby="signup-title">
+    <div class="card-head">
+      <img src="../ferrite-frontier/favicon.svg" alt="" width="48" height="48">
+      <div>
+        <h3 id="signup-title">Closed beta</h3>
+        <p class="kind">Android · Google Play</p>
+      </div>
+    </div>
+
+    <form id="signup" class="signup" action="https://docs.google.com/forms/d/e/1FAIpQLSd8GNFRkSTb5h-kL_ghPhf-aHBw0g1bD801oMP3qzzhPxZEFA/formResponse" method="post">
+      <label for="email">Google account email</label>
+      <input id="email" name="entry.1460551875" type="email" autocomplete="email" inputmode="email" required placeholder="you@gmail.com" aria-describedby="email-hint">
+      <p class="hint" id="email-hint">The Google account your Android phone uses for the Play Store. Google Play only lets that account into the test.</p>
+
+      <label for="phone">Phone model <span class="optional">(optional)</span></label>
+      <input id="phone" name="entry.804689193" type="text" autocomplete="off" maxlength="80" placeholder="For example Pixel 8 or Galaxy A54">
+
+      <div class="trap" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input id="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <label class="consent"><input id="consent" type="checkbox" required><span>I agree that LostGear Studios keeps this email to add me to the test and to send me the link to join. See the <a href="../privacy/#beta">privacy policy</a>.</span></label>
+
+      <div class="actions">
+        <button class="btn btn-play" type="submit">Sign me up</button>
+      </div>
+      <p class="error" id="error" role="alert" hidden></p>
+    </form>
+
+    <div class="thanks" id="thanks" tabindex="-1" hidden>
+      <h3>You're on the list</h3>
+      <p>Thanks! Within a day or two your address goes on the tester list, and you get an email with the link to join.</p>
+      <ol>
+        <li>Open the link on your Android phone and tap <strong>Become a tester</strong>.</li>
+        <li>Install Ferrite Frontier from Google Play.</li>
+        <li>Play now and then, and keep it installed for at least 14 days.</li>
+      </ol>
+      <p>Found a bug or have an idea? Mail <a href="mailto:hello@lostgearstudios.com">hello@lostgearstudios.com</a>.</p>
+    </div>
+  </section>
+
+  <h2>What testing means</h2>
+  <ul>
+    <li>The test version is the full game, free, and it plays the same as the release.</li>
+    <li>Your progress stays on your phone. Leaving the test is one tap on Google Play.</li>
+    <li>Can't wait? You can <a href="../ferrite-frontier/">play in the browser</a> right now.</li>
+  </ul>
+</main>
+<script>
+  // Sends the answers to the studio's Google Form in the background and shows the thanks on this page.
+  // Without JavaScript the form still posts straight to Google, which shows its own confirmation.
+  (function () {
+    var form = document.getElementById("signup");
+    var error = document.getElementById("error");
+    var thanks = document.getElementById("thanks");
+    var button = form.querySelector("button");
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      error.hidden = true;
+      if (document.getElementById("website").value) return;   // a bot filled the hidden field
+      var email = form.elements["entry.1460551875"].value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        error.textContent = "That does not look like an email address.";
+        error.hidden = false;
+        return;
+      }
+      var body = new URLSearchParams();
+      body.set("entry.1460551875", email);
+      body.set("entry.804689193", form.elements["entry.804689193"].value.trim());
+      button.disabled = true;
+      button.textContent = "Sending…";
+      fetch(form.action, { method: "POST", mode: "no-cors", body: body })
+        .then(function () {
+          form.hidden = true;
+          thanks.hidden = false;
+          thanks.focus();
+        })
+        .catch(function () {
+          button.disabled = false;
+          button.textContent = "Sign me up";
+          error.textContent = "That did not go through. Check your connection and try again, or mail hello@lostgearstudios.com.";
+          error.hidden = false;
+        });
+    });
+  })();
+</script>
+</body>
+</html>
