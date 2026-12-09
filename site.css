@@ -118,4 +118,28 @@ footer { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; padding-top: 1.25re
 .page p, .page li { color: var(--soft); }
 .page .back { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1.75rem; text-decoration: none; font-family: var(--display); font-weight: 700; }
 .page .back img { width: 1.6rem; height: 1.6rem; }
+
+/* beta signup (beta/): the form sits in a Ferrite Frontier card */
+.beta-card { margin: 1.75rem 0 0.5rem; }
+.page .ff p, .page .ff li { color: var(--text2); }
+.signup { display: flex; flex-direction: column; }
+.signup label { margin: 0 0 0.35rem; font-weight: 500; color: var(--text); }
+.signup .optional { font-weight: 400; color: var(--text3); }
+.signup input[type="email"], .signup input[type="text"] { width: 100%; min-height: 48px; margin: 0 0 1rem; padding: 0.6rem 0.85rem; border: 1px solid var(--line2); border-radius: 12px; background: var(--bg); color: var(--text); font: inherit; font-size: 1rem; }
+.signup input::placeholder { color: var(--text3); opacity: 0.8; }
+.signup input:focus-visible { outline: 2px solid var(--teal2); outline-offset: 1px; border-color: var(--teal); }
+.page .ff .hint { margin: -0.6rem 0 1rem; font-size: 0.85rem; color: var(--text3); }
+.signup .consent { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0.25rem 0 1.25rem; font-weight: 400; font-size: 0.9rem; color: var(--text2); }
+.signup .consent input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0.15rem 0 0; accent-color: var(--amber-deep); }
+.signup .consent a, .thanks a, .ff .beta-link a { color: var(--teal2); }
+.signup .btn:disabled { opacity: 0.7; cursor: progress; }
+.signup .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.page .ff .error { margin: 0.75rem 0 0; color: #ff9b8a; }
+.error[hidden], .thanks[hidden], .signup[hidden] { display: none; }
+.thanks:focus { outline: none; }
+.thanks h3 { margin: 0 0 0.6rem; font-size: 1.6rem; color: var(--amber-light); }
+.thanks ol { margin: 0 0 1.25rem; padding-left: 1.3rem; }
+.thanks li { margin-bottom: 0.35rem; }
+.thanks strong { color: var(--text); }
+.card p.beta-link { margin: 0.85rem 0 0; font-size: 0.9rem; }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none !important; } }
