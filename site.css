@@ -39,11 +39,8 @@ a:focus-visible { outline: 2px solid var(--copper-hi); outline-offset: 2px; }
 
 /* studio header */
 .studio { display: flex; align-items: center; gap: clamp(0.75rem, 3vw, 1.5rem); margin-bottom: 3rem; }
-.mark { width: clamp(5.5rem, 22vw, 9.5rem); height: auto; flex: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .mark { animation: drift 9s ease-in-out infinite; }
-  @keyframes drift { 50% { transform: translateY(-6px) rotate(-1.5deg); } }
-}
+/* the mark animates itself (the lost tooth orbits); it rests for prefers-reduced-motion */
+.mark { width: clamp(7rem, 28vw, 12rem); height: auto; flex: none; margin: -0.75rem -0.5rem -0.75rem -1rem; }
 h1 { margin: 0 0 0.6rem; font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 8vw, 3.8rem); line-height: 0.95; letter-spacing: -0.035em; }
 h1 span { display: block; margin-top: 0.45rem; padding-left: 0.12em; font-weight: 500; font-size: 0.3em; letter-spacing: 0.42em; text-transform: uppercase; color: var(--copper-glow); }
 .lead { margin: 0; color: var(--soft); max-width: 34rem; }
