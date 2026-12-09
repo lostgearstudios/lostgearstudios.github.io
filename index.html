@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0B0B16">
 <link rel="icon" href="./logo.svg" type="image/svg+xml">
 <link rel="preload" href="./fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./site.css?v=2026-12-09">
+<link rel="stylesheet" href="./site.css?v=2026-12-09.2">
 </head>
 <body>
 <main>
@@ -35,13 +35,12 @@
         <p>A compact factory-automation puzzle game: build miners, belts and machines on cramped plots and hit each contract's delivery rate.</p>
         <div class="actions">
           <a class="btn btn-play" href="./ferrite-frontier/">Play in browser</a>
-          <a class="btn btn-apk" href="./downloads/ferrite-frontier.apk" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6.5 11 12 16.5 17.5 11M5 20h14"/></svg>
-            Download for Android
+          <a class="btn btn-apk" href="./beta/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.8 18.2A1.9 1.9 0 0 0 6.4 21h11.2a1.9 1.9 0 0 0 1.6-2.8L14 9V3M7.5 14h9"/></svg>
+            Join the beta
           </a>
         </div>
-        <p class="meta" id="apk-meta" hidden></p>
-        <p class="beta-link"><a href="./beta/">Join the Google Play beta</a>: test the Android version before it launches.</p>
+        <p class="meta">Android test on Google Play: play it before it launches.</p>
       </article>
     </li>
     <li>
@@ -74,22 +73,5 @@
     <a href="https://github.com/lostgearstudios">GitHub</a>
   </footer>
 </main>
-<script>
-  // Version and size of the Android download, from the game's site; the line stays hidden if it cannot be read.
-  fetch("./downloads/ferrite-frontier.json", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-    .then(function (d) {
-      if (!d || !d.version) return;
-      var t = "v" + d.version;
-      if (d.bytes) t += " · " + (d.bytes / 1048576).toFixed(1) + " MB";
-      var el = document.getElementById("apk-meta");
-      var s = document.createElement("strong");
-      s.textContent = t;
-      el.appendChild(s);
-      el.appendChild(document.createTextNode(" · allow installs from your browser, then open the file."));
-      el.hidden = false;
-    })
-    .catch(function () {});
-</script>
 </body>
 </html>
