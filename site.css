@@ -142,4 +142,13 @@ footer { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; padding-top: 1.25re
 .thanks li { margin-bottom: 0.35rem; }
 .thanks strong { color: var(--text); }
 .card p.beta-link { margin: 0.85rem 0 0; font-size: 0.9rem; }
+.page .intro { font-size: 1.05rem; }
+.shots { display: flex; gap: 0.9rem; margin: 1.5rem -16px 0; padding: 0 16px 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.shots:focus-visible { outline: 2px solid var(--copper-hi); outline-offset: 2px; }
+.shots figure { flex: 0 0 min(58vw, 11rem); margin: 0; scroll-snap-align: start; }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; background: #15111f; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+.shots figcaption { margin-top: 0.5rem; font-size: 0.8rem; line-height: 1.35; color: var(--dust); }
+.features { padding-left: 1.2rem; }
+.features li { margin-bottom: 0.5rem; }
+.features strong { color: var(--starlight); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none !important; } }
