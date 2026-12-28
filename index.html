@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./logo.svg" type="image/svg+xml">
 <link rel="preload" href="./fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./studio.css?v=2026-12-26.1">
+<link rel="stylesheet" href="./studio.css?v=2026-12-28.1">
 </head>
 <body>
 <div id="page">
@@ -43,7 +43,7 @@
 <h1 style="margin: 0 0 20px; font: 700 clamp(42px,5.8vw,74px)/1 'Space Grotesk',sans-serif; letter-spacing: -.035em; text-wrap: balance">We build machines. You make them run.</h1>
 <p style="margin: 0 0 28px; max-width: 32rem; font-size: 19px; color: #C9C3D4">LostGear Studios makes puzzle games and tools about building things that work. This lighthouse, for one, is a single part short.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a class="go copper" href="./ferrite-frontier/">Play Ferrite Frontier</a>
+<a class="go copper" href="./ferrite/">About Ferrite Frontier</a>
 <a class="go" href="#planner" style="color: #EDE7DA; border: 1px solid rgba(237,231,218,.35); border-radius: 14px; font: 500 18px 'Space Grotesk',sans-serif">See the planner</a>
 </div>
 </div>
@@ -68,12 +68,12 @@
 <section id="ferrite" style="background: linear-gradient(#1D1730,#171225); color: #F3EEFA; padding-block: 72px; font-family: Rubik,system-ui,sans-serif">
 <div class="wrap row">
 <div class="words">
-<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px"><img src="./ferrite-frontier/favicon.svg" alt="" width="64" height="64"><p style="margin: 0; color: #3DD6C0; font-weight: 500">Factory puzzle game</p></div>
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px"><img src="./ferrite-frontier/favicon.svg" alt="" width="64" height="64"><p style="margin: 0; color: #3DD6C0; font-weight: 500">Factory puzzle game for Android</p></div>
 <h2 style="margin: 0 0 16px; font: 800 clamp(48px,6vw,76px)/.92 'Barlow Condensed',sans-serif; text-transform: uppercase; letter-spacing: .01em">Ferrite Frontier</h2>
 <p style="margin: 0 0 24px; font-size: 18px; color: #C9C0DA; max-width: 32rem">Build miners, belts and machines on cramped plots and hit each contract's delivery rate. Then do it again with fewer machines.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 18px">
-<a class="go amber" href="./ferrite-frontier/">Play in browser</a>
-<a class="go" href="./beta/" style="background: linear-gradient(#383052,#282139); color: #A8F4EC; border: 1px solid #3DD6C0; border-radius: 16px; box-shadow: 0 5px 0 #1E8E80; font: 800 21px 'Barlow Condensed',sans-serif; text-transform: uppercase; letter-spacing: .05em">Join the beta</a>
+<a class="go amber" href="./ferrite/">More info</a>
+<a class="go teal" href="./beta/">Join the beta</a>
 </div>
 <p style="margin: 0; color: #B3A9C8; font-size: 15px">Android test on Google Play: play it before it launches.</p>
 </div>
@@ -100,10 +100,18 @@
 </div>
 </section>
 
+<section class="soon">
+<button type="button" class="glow" data-click="flicker" aria-label="A light in the dark"><img src="./img/glow.webp" alt="" width="1536" height="640" loading="lazy" draggable="false"><span></span></button>
+<div class="wrap">
+<h2>Something new is being built.</h2>
+<p>More info soon.</p>
+</div>
+</section>
+
 <section id="planner" style="background: linear-gradient(#1E2327,#111416); color: #DCE3E8; padding-block: 72px">
 <div class="wrap row">
 <div class="board">
-<div data-board="planner" role="img" aria-label="A production line with 1 machine" style="position: relative; aspect-ratio: 14 / 8; margin: -9% -4% -6%">
+<div data-board="planner" role="img" aria-label="A production line with 1 machine" style="position: relative; aspect-ratio: 14 / 8; margin: -9% -4% -6%; pointer-events: none">
 <img class="layer" data-line="1" src="./img/line-1.webp" alt="" draggable="false" loading="lazy" style="opacity: 1">
 <img class="layer" data-line="2" src="./img/line-2.webp" alt="" draggable="false" loading="lazy" style="opacity: 0">
 <img class="layer" data-line="3" src="./img/line-3.webp" alt="" draggable="false" loading="lazy" style="opacity: 0">
@@ -134,7 +142,7 @@
 <div class="wrap row">
 <div class="words">
 <h2 style="margin: 0 0 18px; font: 700 clamp(38px,5vw,62px)/1.02 'Space Grotesk',sans-serif; letter-spacing: -.035em; text-wrap: balance">One person, plenty of planets left.</h2>
-<p style="margin: 0 0 16px; max-width: 32rem; font-size: 18px; color: #C9C3D4">LostGear is a one-person indie studio. Ferrite Frontier is the first game, and more puzzle games are on the way.</p>
+<p style="margin: 0 0 16px; max-width: 32rem; font-size: 18px; color: #C9C3D4">LostGear is a one-person indie studio. Ferrite Frontier is the first game, and more games are on the way.</p>
 <p style="margin: 0 0 28px; max-width: 32rem; font-size: 18px; color: #C9C3D4">Got an idea, a bug or a kind word? Write to <a href="mailto:hello@lostgearstudios.com">hello@lostgearstudios.com</a>.</p>
 <button type="button" class="go copper" data-click="launch">Take the rocket for a spin</button>
 </div>
@@ -168,7 +176,7 @@
 <div class="toast" role="status" data-toast="1" hidden></div>
 </div>
 <script src="./machine.js?v=2026-12-25.1"></script>
-<script src="./home.js?v=2026-12-25.1"></script>
+<script src="./home.js?v=2026-12-28.1"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b36e68468aac41029e18677baa3d2992"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

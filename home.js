@@ -261,6 +261,8 @@ class Home extends Machine {
     this.find('rate').style.color = rate === ORDER ? '#7FE0A8' : '#FFFFFF';
     const toast = this.find('toast'); toast.hidden = !state.toast; toast.textContent = state.toast;
   }
+  /* The light in the dark coughs, flares and burns on. */
+  flicker(event) { const light = event.currentTarget; light.classList.remove('flicker'); void light.offsetWidth; light.classList.add('flicker'); }
   less() { this.setMachines(-1); }
   more() { this.setMachines(1); }
   toggleSound() { this.setState({ sound: !this.state.sound }, () => this.ding(2)); }

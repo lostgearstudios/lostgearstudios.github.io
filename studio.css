@@ -1,4 +1,4 @@
-/* The studio's own pages: home, beta and privacy. import.html still uses site.css. */
+/* The studio's own pages: home, Ferrite Frontier, beta and privacy. import.html still uses site.css. */
 /* Fonts are hosted here (SIL Open Font License, see fonts/), so the site loads nothing from Google. */
 @font-face { font-family: "Space Grotesk"; font-weight: 300 700; font-display: swap; src: url(./fonts/space-grotesk-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url(./fonts/inter-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -38,13 +38,40 @@ a{color:#E8894A}a:hover{color:#F6AE74}
 .go.amber,.go.quiet{border-radius:16px;font:800 20px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.05em}
 .go.amber{background:linear-gradient(#FFC773,#EE9F38);color:#1A1206;box-shadow:inset 0 1px 0 #FFE6BC,0 5px 0 #9C5810}
 .go.quiet{background:linear-gradient(#383052,#282139);color:#F3EEFA;border:1px solid #5D5280;box-shadow:0 5px 0 #0B0912}
+.go.teal{background:linear-gradient(#383052,#282139);color:#A8F4EC;border:1px solid #3DD6C0;border-radius:16px;box-shadow:0 5px 0 #1E8E80;font:800 21px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.05em}
 .go.tick{background:none;color:#A8F4EC;font:500 16px Rubik,sans-serif;padding-inline:12px}
 .lamp{display:block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5A5474,#2B2742);box-shadow:inset 0 0 0 1px #6F6A85}
 .lamp.on{background:radial-gradient(circle at 35% 30%,#FFF4D6,#FFB65C 55%,#E8894A);box-shadow:0 0 14px 3px rgba(255,182,92,.65)}
 .tile{width:16.667%;height:25%}
 .plate{position:absolute;left:0;top:0;width:6%;pointer-events:none;opacity:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;pointer-events:none;width:min(92vw,520px);padding:18px 22px;background:linear-gradient(#FBF6EC,#E3DBCB);color:#1D1A16;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.5);font:500 18px/1.4 'Space Grotesk',sans-serif}
-.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .padlamp{position:absolute;top:76.6%;width:16%;aspect-ratio:1;margin:-8% 0 0 -8%;border-radius:50%;background:radial-gradient(circle,#FFF4D6 0,rgba(255,190,96,.95) 13%,rgba(255,140,50,.38) 26%,rgba(255,120,40,0) 66%);mix-blend-mode:screen;opacity:0;transition:opacity .3s}
 .cloud{position:absolute;left:48.5%;top:70%;width:26%;aspect-ratio:1;margin:-13% 0 0 -13%;border-radius:50%;background:radial-gradient(circle closest-side,rgba(255,236,212,.95),rgba(196,176,200,.7) 42%,rgba(120,104,154,0) 100%);opacity:0}
 .text h2{margin:36px 0 8px;font:700 24px/1.2 'Space Grotesk',sans-serif;letter-spacing:-.02em}.text p{margin:0 0 14px;color:#C9C3D4;font-size:17px}
+/* A phone that shows a screen of the game. */
+.phone{--phone-width:min(300px,62vw);position:relative;width:var(--phone-width);padding:calc(var(--phone-width)*.034);border-radius:calc(var(--phone-width)*.15);background:linear-gradient(135deg,#8C86A0,#2C2838 22%,#16131F 60%,#5B566C);box-shadow:inset 0 0 0 2px #0A0810,inset 0 0 0 3px #6E6883,0 34px 60px rgba(0,0,0,.6)}
+.phone>div{position:relative;overflow:hidden;border-radius:calc(var(--phone-width)*.118);aspect-ratio:9/20;background:#171225}
+.phone>div::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.13),rgba(255,255,255,0) 28%);pointer-events:none}
+.phone img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+/* Home: a light in the dark. A tap makes it cough and flare. */
+.soon{position:relative;display:flex;align-items:center;min-height:260px;overflow:hidden;background:#000;border-top:1px solid #1B1726}
+.soon .wrap{position:relative;z-index:1;width:100%;pointer-events:none}
+.soon h2{margin:0;max-width:15em;font:700 clamp(28px,3vw,38px)/1.08 'Space Grotesk',sans-serif;letter-spacing:-.03em;text-wrap:balance}.soon p{margin:10px 0 0;font-size:17px;color:#B9B2C6}
+.glow{position:absolute;top:0;bottom:0;right:max(0px,calc(50% - 700px));width:min(780px,64%);padding:0;border:0;background:none;overflow:hidden;cursor:pointer}
+.glow:focus-visible{outline-offset:-4px}
+.glow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 88%;animation:glow 5.2s infinite}
+.glow span{position:absolute;left:51%;top:78%;width:360px;height:220px;margin:-110px 0 0 -180px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,80,.42),rgba(255,130,40,0));mix-blend-mode:screen;animation:glow 5.2s infinite}
+.glow::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 74%,#000)}
+.glow.flicker img{animation:cough 1.5s,glow 5.2s 1.5s infinite}.glow.flicker span{animation:flare 1.5s,glow 5.2s 1.5s infinite}
+@keyframes glow{0%,100%{opacity:.78}8%{opacity:.7}11%{opacity:.95}14%{opacity:.62}19%{opacity:.9}55%{opacity:1}72%{opacity:.84}}
+@keyframes cough{0%{filter:brightness(1)}12%{filter:brightness(.25)}20%{filter:brightness(1.9)}28%{filter:brightness(.4)}38%{filter:brightness(2.2)}100%{filter:brightness(1)}}
+@keyframes flare{0%{opacity:.8}12%{opacity:0}20%{opacity:1;transform:scale(1.5)}28%{opacity:.1}38%{opacity:1;transform:scale(1.9)}100%{opacity:.8;transform:scale(1)}}
+@media(max-width:1000px){.soon h2{max-width:9em}}
+@media(max-width:760px){.soon{align-items:flex-start;min-height:330px;padding-top:32px}.glow{left:0;right:0;top:96px;width:auto}.glow::after{background:linear-gradient(#000,rgba(0,0,0,0) 34%)}.glow img{object-position:52% 100%}.glow span{top:72%}}
+/* Beta: the phone that peeks out of the top, and the way to the page about the game. */
+.beta-top{padding-top:48px;overflow:hidden}.beta-top .row>div:first-child{padding-bottom:56px}
+.peek{position:relative;flex:1 1 380px;align-self:flex-end;min-width:0;height:475px;clip-path:inset(0 -100vw);display:flex;justify-content:center;align-items:flex-start}
+.peek .phone{--phone-width:290px}
+.peek-planet{position:absolute;left:50%;top:50%;width:560px;max-width:none;transform:translate(-22%,-50%);filter:brightness(.5);pointer-events:none}
+.more-game{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;margin-top:40px;padding:28px 32px;border-radius:24px;background:linear-gradient(#2E2647,#211B38);box-shadow:inset 0 1px 0 #5D5280}
+.more-game div{flex:1 1 280px}.more-game h2{margin:0;font:800 28px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}.more-game p{margin:0;font-size:18px;color:#D9D2E6}
