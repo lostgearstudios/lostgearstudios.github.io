@@ -6,6 +6,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#110e18">
+<!-- An icon on a phone's home screen opens the game without the browser's bars. The names and the address are those of the
+     old browser game, so an icon made with that one stays good. An iPhone takes the lines that start with apple. -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ferrite trial">
 <title>Ferrite Frontier</title>
 <style>
 @font-face { font-family: Rubik; src: url(rubik-500-latin.woff2) format("woff2"); font-weight: 500; }
@@ -64,14 +73,16 @@ main { position: fixed; inset: 0; display: grid; place-items: center; }
 	:root { --keep-left: env(safe-area-inset-left); --keep-top: env(safe-area-inset-top); --keep-right: env(safe-area-inset-right); --keep-bottom: env(safe-area-inset-bottom); }
 	html, body { background: var(--game-color); }
 	.sky, .kessa, .ship, .phone::before, .phone::after { display: none; }
-	.phone { width: 100vw; height: 100dvh; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+	main { display: block; }
+	/* not 100dvh: in full screen Chrome still adds the height of its own bar to that */
+	.phone { width: 100%; height: 100%; padding: 0; border-radius: 0; background: none; box-shadow: none; }
 	.screen { border-radius: 0; }
 }
 @media (pointer: coarse) { #loading { --unit: 1px; } }
 </style>
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<meta name='robots' content='noindex, nofollow'><link rel='icon' href='index.icon.png'><link rel='apple-touch-icon' href='index.apple-touch-icon.png'>
+<meta name='robots' content='noindex, nofollow'>
 </head>
 <body>
 <canvas class="sky" aria-hidden="true"></canvas>
@@ -150,11 +161,78 @@ addEventListener("resize", () => {
 });
 paintSky();
 </script>
+<script>
+// The whole screen on a phone, without the browser's bars: from the first tap, until the player leaves it. The game asks
+// for the rest (game/services/ff_browser_screen.gd). In this script, because browsers allow it only inside a tap.
+const wholeScreen = (() => {
+	const PHONE = "(pointer: coarse) and (max-width: 600px), (pointer: coarse) and (max-height: 480px)"; // sizes as in the style above
+	const OWN_WINDOW = "(display-mode: fullscreen), (display-mode: standalone)";
+	const AWAY_MS = 1000; // leaving the page this soon after full screen: the browser ended it, not the player
+	// per folder: the trial and the real game have the same address
+	const folder = new URL(".", location).pathname;
+	const SWITCHED_OFF = `full-screen-off ${folder}`, LEFT = `full-screen-left ${folder}`, HINT_TOLD = `home-screen-told ${folder}`;
+	const page = document.documentElement;
+	const canFill = !!document.fullscreenEnabled && !!page.requestFullscreen; // an iPhone cannot
+	// Opened from an icon on the home screen. A page in full screen gives the same answer, also for a moment after a reload.
+	const hasOwnWindow = () => navigator.standalone === true || (!document.fullscreenElement && matchMedia(OWN_WINDOW).matches);
+	const isPhone = () => matchMedia(PHONE).matches;
+	let isEntering = false, wentAway = false, leftAt = -Infinity;
+
+	// localStorage for good, sessionStorage for this visit; a browser may refuse both
+	const isNoted = (storage, note) => { try { return window[storage].getItem(note) !== null; } catch { return false; } };
+	const setNote = (storage, note, on) => { try { on ? window[storage].setItem(note, "yes") : window[storage].removeItem(note); } catch { } };
+
+	const offersFullScreen = () => canFill && !hasOwnWindow() && isPhone();
+	const isFullScreen = () => isEntering || !!document.fullscreenElement;
+	const needsHomeScreen = () => !canFill && !hasOwnWindow() && "standalone" in navigator && isPhone(); // only Apple's phones know that word
+
+	function enter() {
+		isEntering = true;
+		// refused: the next tap asks again
+		page.requestFullscreen({ navigationUI: "hide" }).catch(() => {}).finally(() => { isEntering = false; });
+	}
+
+	function choose(on) {
+		setNote("localStorage", SWITCHED_OFF, !on);
+		setNote("sessionStorage", LEFT, false);
+		if (on && !isFullScreen()) enter();
+		if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+		return on;
+	}
+
+	function takesHomeScreenHint() {
+		if (!needsHomeScreen() || isNoted("localStorage", HINT_TOLD)) return false;
+		setNote("localStorage", HINT_TOLD, true);
+		return true;
+	}
+
+	// At the end of a touch: the game has that tap already, so the new size cannot take it away.
+	addEventListener("touchend", ({ touches }) => {
+		if (touches.length || isFullScreen() || !offersFullScreen()) return;
+		if (isNoted("localStorage", SWITCHED_OFF) || isNoted("sessionStorage", LEFT)) return;
+		enter();
+	});
+	// Going to another app or page ends full screen too, and Chrome tells so only when the player is back. That is no reason
+	// to leave the bars there.
+	document.addEventListener("fullscreenchange", () => {
+		if (!document.fullscreenElement && !wentAway) {
+			leftAt = performance.now();
+			setNote("sessionStorage", LEFT, true);
+		}
+		wentAway = false;
+	});
+	document.addEventListener("visibilitychange", () => {
+		wentAway = document.hidden || !document.fullscreenElement;
+		if (document.hidden && performance.now() - leftAt < AWAY_MS) setNote("sessionStorage", LEFT, false);
+	});
+	return { offersFullScreen, isFullScreen, choose, needsHomeScreen, takesHomeScreenHint };
+})();
+</script>
 <script src="index.js"></script>
 <script>
 // The game fills the phone's screen: the preset leaves the size of its canvas to this page (canvas_resize_policy 0).
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":11439356,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const DOWNLOAD_MEGABYTES = 19075106 / 1e6;
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12325200,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const DOWNLOAD_MEGABYTES = 19953598 / 1e6;
 const CANNOT_RUN = "This browser can't run the game. Update it, or use a recent Chrome, Edge or Firefox.";
 const DOWNLOAD_STOPPED = "The download stopped. Check your connection and try again.";
 const GAME_STOPPED = "The game has stopped.";
