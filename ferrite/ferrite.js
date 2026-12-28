@@ -14,6 +14,7 @@ class FerritePage extends Machine {
     this.landing = this.find('landing'); this.plain = this.find('plain'); this.phone = this.find('phone');
     this.picks = [...this.findAll('pick')];
     this.picks.forEach((button, index) => button.addEventListener('click', () => this.setState({ picked: index })));
+    this.showThemAll();
     this.landing.addEventListener('pointermove', (event) => this.follow(event));
     this.last = performance.now();
     const loop = (now) => { requestAnimationFrame(loop); this.step(Math.min(0.05, (now - this.last) / 1000), now / 1000); this.last = now; };
@@ -36,6 +37,17 @@ class FerritePage extends Machine {
     this.picks.forEach((button, index) => { button.classList.toggle('on', index === picked); button.setAttribute('aria-pressed', index === picked); });
     this.findAll('screen').forEach((screen, index) => screen.classList.toggle('on', index === picked));
     this.findAll('dot').forEach((dot, index) => dot.classList.toggle('on', index === picked));
+  }
+  /* Until someone taps, the pictures follow each other by themselves. A line that fills up under the text keeps the
+     time (ferrite.css): it waits under the mouse, under the keyboard, and while the phone is not in view. */
+  showThemAll() {
+    const tour = this.find('tour');
+    tour.classList.add('runs');
+    tour.addEventListener('click', () => tour.classList.remove('runs'));
+    tour.addEventListener('animationend', (event) => {
+      if (event.animationName === 'time-for-one') this.setState({ picked: (this.state.picked + 1) % this.picks.length });
+    });
+    new IntersectionObserver(([entry]) => tour.classList.toggle('seen', entry.isIntersecting), { threshold: 0.45 }).observe(tour);
   }
   /* The arrows of a phone. What they show is read aloud, because only one text of the list is there. */
   turnTo(step) {
