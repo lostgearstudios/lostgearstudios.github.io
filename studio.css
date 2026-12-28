@@ -69,9 +69,13 @@ a{color:#E8894A}a:hover{color:#F6AE74}
 @media(max-width:1000px){.soon h2{max-width:9em}}
 @media(max-width:760px){.soon{align-items:flex-start;min-height:330px;padding-top:32px}.glow{left:0;right:0;top:96px;width:auto}.glow::after{background:linear-gradient(#000,rgba(0,0,0,0) 34%)}.glow img{object-position:52% 100%}.glow span{top:72%}}
 /* Beta: the phone that peeks out of the top, and the way to the page about the game. */
-.beta-top{padding-top:48px;overflow:hidden}.beta-top .row>div:first-child{padding-bottom:56px}
-.peek{position:relative;flex:1 1 380px;align-self:flex-end;min-width:0;height:475px;clip-path:inset(0 -100vw);display:flex;justify-content:center;align-items:flex-start}
-.peek .phone{--phone-width:290px}
-.peek-planet{position:absolute;left:50%;top:50%;width:560px;max-width:none;transform:translate(-22%,-50%);filter:brightness(.5);pointer-events:none}
+/* One sky stays behind the whole page, darker where the text is. The sections on it have no colour of their own. */
+.one-sky{position:relative;overflow:clip}
+.one-sky>.sky{position:sticky;top:0;height:100vh;margin-bottom:-100vh}
+.one-sky>.sky>div{height:100%;max-width:1500px;margin:0 auto;background:linear-gradient(90deg,transparent,rgba(11,11,22,.8) 14%,rgba(11,11,22,.8) 60%,transparent)}
+.beta-top{position:relative;padding-top:48px;overflow:hidden}.beta-top .row>div:first-child{padding-bottom:56px}
+.peek{position:relative;flex:1 1 380px;align-self:flex-end;min-width:0;height:500px;clip-path:inset(-60px -100vw 0);display:flex;justify-content:center;align-items:flex-start}
+.peek .phone{--phone-width:290px;-webkit-mask-image:linear-gradient(#000 66%,transparent 80%);mask-image:linear-gradient(#000 66%,transparent 80%)}
+.peek-planet{position:absolute;left:50%;top:40%;width:420px;max-width:none;transform:translate(-22%,-50%);filter:brightness(.5);pointer-events:none}
 .more-game{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;margin-top:40px;padding:28px 32px;border-radius:24px;background:linear-gradient(#2E2647,#211B38);box-shadow:inset 0 1px 0 #5D5280}
 .more-game div{flex:1 1 280px}.more-game h2{margin:0;font:800 28px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}.more-game p{margin:0;font-size:18px;color:#D9D2E6}
