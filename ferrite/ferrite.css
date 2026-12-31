@@ -27,9 +27,9 @@
 .choices{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px 18px}
 .choices .go{min-height:68px;white-space:nowrap}
 .choices .amber{padding-inline:40px;font-size:27px}
-.browser{display:flex;flex-direction:column;gap:10px}
+.browser,.store{display:flex;flex-direction:column;gap:10px}
 .browser .go,.browser .go:hover{color:#EDE7DA;border:1px solid rgba(237,231,218,.45);border-radius:14px;background:rgba(11,7,32,.55);font:500 18px 'Space Grotesk',sans-serif}
-.browser p{padding-left:4px;font-size:15px;color:#CFC8DE}
+.browser p,.store p{padding-left:4px;font-size:15px;color:#CFC8DE}
 
 .stand{position:relative;justify-self:center}.stand::after{content:"";pointer-events:none;position:absolute;z-index:-1;left:-16%;right:-16%;bottom:-26px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(5,2,16,.85),rgba(5,2,16,0))}
 
@@ -72,11 +72,22 @@
 .edge img{object-fit:fill}
 .launch-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 88px;align-items:center}
 .launch h2{font:700 clamp(40px,5.4vw,68px)/1 'Space Grotesk',sans-serif;letter-spacing:-.035em;text-wrap:balance}
-.launch .last-words{max-width:32rem;padding-block:22px 32px;font-size:19px;color:#C9C3D4}
+.launch .last-words{max-width:32rem;padding-block:22px 32px;font-size:19px;color:#C9C3D4;text-wrap:pretty}
 .pad{position:relative;justify-self:center;width:100%;max-width:420px;aspect-ratio:1000/1240;overflow:hidden;border-radius:28px;box-shadow:inset 0 0 0 2px #3A3157}
 .pad>div{position:absolute;left:0;right:0;bottom:-2%;aspect-ratio:1000/1300}
 .pad .padlamp{opacity:1;animation:lamps 4.5s infinite}
 @keyframes lamps{0%{opacity:0}14%,88%{opacity:1}100%{opacity:0}}
+
+/* What people who already play need to know, below the rocket. */
+.old-app{padding-top:26px;font-size:16px;color:#CFC8DE}.old-app a{color:#A8F4EC;white-space:nowrap}
+.progress{margin-top:72px;padding:clamp(24px,4vw,44px);border-radius:28px;background:linear-gradient(#2E2647,#211B38);box-shadow:inset 0 1px 0 #5D5280;scroll-margin-top:88px}
+.launch .progress h2{font-size:clamp(30px,3.6vw,44px)}
+.ways{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 64px;margin-top:26px}
+.progress h3{margin:0 0 8px;font:700 21px/1.2 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.progress p,.progress li{font-size:17px;color:#D9D2E6;text-wrap:pretty}.progress strong{color:#FFC773;font-weight:500}.progress em{color:#F3EEFA;font-style:normal;font-weight:500}
+.progress ol{display:flex;flex-direction:column;gap:9px;margin:16px 0 0;padding-left:24px}
+.progress .help{margin-top:26px}.progress a{color:#A8F4EC}
+.trademarks{margin:14px auto 0;font-size:14px;color:#A79FB8}
 
 @media(max-width:940px){
 .landing{min-height:0;align-items:flex-start;padding-block:36px 56px;background:linear-gradient(#0A0720,#0A0720 calc(100% - 500px),transparent calc(100% - 260px))}
@@ -84,10 +95,10 @@
 .name{font-size:clamp(64px,22vw,120px)}
 .plain{top:auto;height:860px;bottom:-200px;-webkit-mask-image:linear-gradient(transparent,#000 26%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 26%,#000 70%,transparent)}
 .crystals{display:none}
-.choices .amber,.browser,.browser .go{width:100%}.browser p{text-align:center}
+.choices .amber,.store,.browser,.browser .go{width:100%}.browser p,.store p,.old-app{text-align:center}
 .rock{--outwards:-26px}
 .calm-middle{background:linear-gradient(90deg,rgba(14,9,26,.35),rgba(14,9,26,.6) 20%,rgba(14,9,26,.6) 80%,rgba(14,9,26,.35));-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
-.story,.launch-row{grid-template-columns:minmax(0,1fr)}
+.story,.launch-row,.ways{grid-template-columns:minmax(0,1fr)}
 .tour{display:flex;flex-direction:column;align-items:stretch;gap:22px;margin-top:36px}
 .stage{order:-1;align-items:center;gap:14px}.stage .phone{--phone-width:min(300px,54vw)}.arrow{display:inline-flex}
 .list{display:contents}

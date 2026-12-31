@@ -1,4 +1,4 @@
-/* The beta page: a rocket that leaves when all three steps are done. */
+/* The beta page: the testers lit all three lamps, so the rocket can leave. */
 const round = (value) => Math.round(value * 100) / 100;
 const CLOUDS = Array.from({ length: 12 }, (_, index) => ({ side: index % 2 ? 1 : -1, reach: 0.35 + ((index * 37) % 10) / 14, late: (index % 6) * 0.13 }));
 const BURN = 0.9, AWAY = 4.2;
@@ -6,13 +6,14 @@ const BURN = 0.9, AWAY = 4.2;
 class Beta extends Machine {
   constructor(root) {
     super(root);
-    this.state = { done: [false, false, false] };
+    this.state = { launched: false };
     this.flight = -1;
   }
   start() {
     this.bind();
     this.still = window.matchMedia('(prefers-reduced-motion: reduce)');
-    this.findAll('tick').forEach((button, index) => button.addEventListener('click', () => this.tick(index)));
+    this.findAll('lamp').forEach((lamp) => { lamp.style.opacity = 1; });
+    this.show();
     this.last = performance.now();
     const loop = (now) => { this.frame = requestAnimationFrame(loop); this.step(Math.min(0.05, (now - this.last) / 1000), now / 1000); this.last = now; };
     this.frame = requestAnimationFrame(loop);
@@ -34,20 +35,11 @@ class Beta extends Machine {
       cloud.style.transform = 'translate(' + round(side * reach * out * 190) + '%,' + round(12 - out * 24 * reach) + '%) scale(' + round(0.5 + out * 1.1) + ')';
     });
   }
-  tick(index) {
-    const done = this.state.done.map((value, at) => (at === index ? !value : value));
-    this.flight = done.every(Boolean) ? 0 : -1; this.setState({ done });
-  }
   show() {
-    const { done } = this.state, count = done.filter(Boolean).length;
-    this.fill({
-      ready: count === 3,
-      padText: count === 3 ? 'Lift-off! Now keep the game installed for at least 14 days and play now and then. That\'s all Google needs.' : count ? (3 - count) + (count === 2 ? ' lamp' : ' lamps') + ' to go.' : 'Fuelled up and waiting for you.',
-    });
-    this.findAll('lamp').forEach((lamp, index) => { lamp.style.opacity = done[index] ? 1 : 0; });
-    this.findAll('tick').forEach((button, index) => { button.setAttribute('aria-pressed', done[index]); button.textContent = done[index] ? 'Done, lamp lit' : 'I did this'; });
+    const { launched } = this.state;
+    this.fill({ padText: launched ? 'Lift-off!' : 'All three lamps are lit. That was you.', launchText: launched ? 'Launch again' : 'Launch' });
   }
-  again() { this.flight = 0; }
+  launch() { this.flight = 0; this.setState({ launched: true }); }
 }
 
 const page = new Beta(document.getElementById('page'));
